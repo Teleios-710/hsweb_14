@@ -1,37 +1,61 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. 다크 모드 토글 및 localStorage 상태 유지
-  const themeToggleBtn = document.getElementById("theme-toggle");
-  const savedTheme = localStorage.getItem("portfolio-theme");
+  // 1. 포인트 컬러 테마 전환 (시안 <-> 바이올렛)
+  const accentBtn = document.getElementById("accent-switch");
+  const savedAccent = localStorage.getItem("junho-accent");
 
-  if (savedTheme === "dark") {
-    document.body.classList.add("dark");
-    themeToggleBtn.textContent = "라이트 모드 전환";
+  if (savedAccent === "alt") {
+    document.body.classList.add("alt-accent");
   }
 
-  themeToggleBtn.addEventListener("click", () => {
-    const isDark = document.body.classList.toggle("dark");
-    themeToggleBtn.textContent = isDark ? "라이트 모드 전환" : "다크 모드 전환";
-    localStorage.setItem("portfolio-theme", isDark ? "dark" : "light");
+  accentBtn.addEventListener("click", () => {
+    const isAlt = document.body.classList.toggle("alt-accent");
+    localStorage.setItem("junho-accent", isAlt ? "alt" : "cyan");
   });
 
-  // 2. 프로젝트 카테고리 필터링 (DOM & 배열 메서드 활용)
-  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
-  const projectCards = Array.from(document.querySelectorAll("#project-list .card"));
+  // 2. 프로젝트 카테고리 필터링
+  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
+  const projectRows = Array.from(document.querySelectorAll("#project-feed .project-row"));
 
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      // 버튼 활성화 상태 변경
-      filterButtons.forEach((btn) => btn.classList.remove("active"));
-      button.classList.add("active");
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      tabButtons.forEach((item) => item.classList.remove("active"));
+      btn.classList.add("active");
 
-      const selectedCategory = button.dataset.filter;
-
-      // 선택한 카테고리에 맞는 카드만 표시
-      projectCards.forEach((card) => {
-        const isMatch =
-          selectedCategory === "all" || card.dataset.category === selectedCategory;
-        card.classList.toggle("hidden", !isMatch);
+      const filter = btn.dataset.filter;
+      projectRows.forEach((row) => {
+        const visible = filter === "all" || row.dataset.category === filter;
+        row.classList.toggle("hidden", !visible);
       });
+    });
+  });
+
+  // 3. 인터랙티브 터미널 명령어 출력
+  const cmdDisplay = document.getElementById("terminal-cmd");
+  const outputDisplay = document.getElementById("terminal-output");
+  const cmdButtons = Array.from(document.querySelectorAll(".cmd-chip"));
+
+  const responses = {
+    about: {
+      cmd: "cat about.txt",
+      text: "한신대 AI·SW계열 1학년 이준호 | 관심 분야: 웹 개발, 알고리즘, 웹 보안 | 배포: GitHub Pages"
+    },
+    goals: {
+      cmd: "./check_goals.sh",
+      text: "풀스택 웹 프로젝트 완성, 그래프·자료구조 알고리즘 숙련, 웹 취약점 분석 역량 확장"
+    },
+    setup: {
+      cmd: "env --list-tools",
+      text: "VS Code, GitHub Pages, Supabase, Burp Suite, Dreamhack, Python / C / JS"
+    }
+  };
+
+  cmdButtons.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const key = chip.dataset.cmd;
+      if (responses[key]) {
+        cmdDisplay.textContent = responses[key].cmd;
+        outputDisplay.textContent = responses[key].text;
+      }
     });
   });
 });
