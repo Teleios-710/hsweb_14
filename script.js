@@ -1,60 +1,54 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // 1. 포인트 컬러 테마 전환 (시안 <-> 바이올렛)
-  const accentBtn = document.getElementById("accent-switch");
-  const savedAccent = localStorage.getItem("junho-accent");
+  // 1. 프로필 좌측 메뉴 탭 전환
+  const sideButtons = Array.from(document.querySelectorAll(".side-btn"));
+  const tabContents = Array.from(document.querySelectorAll(".spec-tab-content"));
 
-  if (savedAccent === "alt") {
-    document.body.classList.add("alt-accent");
-  }
-
-  accentBtn.addEventListener("click", () => {
-    const isAlt = document.body.classList.toggle("alt-accent");
-    localStorage.setItem("junho-accent", isAlt ? "alt" : "cyan");
-  });
-
-  // 2. 프로젝트 카테고리 필터링
-  const tabButtons = Array.from(document.querySelectorAll(".tab-btn"));
-  const projectRows = Array.from(document.querySelectorAll("#project-feed .project-row"));
-
-  tabButtons.forEach((btn) => {
+  sideButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      tabButtons.forEach((item) => item.classList.remove("active"));
+      const targetId = `tab-${btn.dataset.tab}`;
+
+      sideButtons.forEach((item) => item.classList.remove("active"));
       btn.classList.add("active");
 
-      const filter = btn.dataset.filter;
-      projectRows.forEach((row) => {
-        const visible = filter === "all" || row.dataset.category === filter;
-        row.classList.toggle("hidden", !visible);
+      tabContents.forEach((panel) => {
+        panel.classList.toggle("active", panel.id === targetId);
       });
     });
   });
 
-  // 3. 인터랙티브 터미널 명령어 출력
-  const cmdDisplay = document.getElementById("terminal-cmd");
-  const outputDisplay = document.getElementById("terminal-output");
-  const cmdButtons = Array.from(document.querySelectorAll(".cmd-chip"));
+  // 2. 상단 메뉴 클릭 시 활성 표시 및 히어로 문구 동기화
+  const navLinks = Array.from(document.querySelectorAll(".top-nav .nav-link"));
+  const heroTitle = document.getElementById("hero-title");
+  const heroDesc = document.getElementById("hero-desc");
 
-  const responses = {
+  const heroPresets = {
     about: {
-      cmd: "cat about.txt",
-      text: "한신대 AI·SW계열 1학년 이준호 | 관심 분야: 웹 개발, 알고리즘, 웹 보안 | 배포: GitHub Pages"
+      title: "내 프로필 & 교과 개요",
+      desc: "한신대학교 AI·SW계열 1학년 이준호의 소개와 학습 환경 정보를 확인합니다."
     },
-    goals: {
-      cmd: "./check_goals.sh",
-      text: "풀스택 웹 프로젝트 완성, 그래프·자료구조 알고리즘 숙련, 웹 취약점 분석 역량 확장"
+    projects: {
+      title: "만든 것 & 프로젝트",
+      desc: "웹 스토어, 웹 노트 앱, 알고리즘 시뮬레이터 등 직접 만든 결과물을 모았습니다."
     },
-    setup: {
-      cmd: "env --list-tools",
-      text: "VS Code, GitHub Pages, Supabase, Burp Suite, Dreamhack, Python / C / JS"
+    status: {
+      title: "나의 역량 신호등",
+      desc: "HTML·CSS·JS, 자료구조·알고리즘, 웹 보안, 배포 영역별 자체 점검 현황입니다."
+    },
+    stack: {
+      title: "사용 기술",
+      desc: "프로젝트와 실습에서 활용하는 언어, 프레임워크, 데이터베이스 및 보안 도구입니다."
     }
   };
 
-  cmdButtons.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const key = chip.dataset.cmd;
-      if (responses[key]) {
-        cmdDisplay.textContent = responses[key].cmd;
-        outputDisplay.textContent = responses[key].text;
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.forEach((item) => item.classList.remove("active"));
+      link.classList.add("active");
+
+      const key = link.dataset.section;
+      if (heroPresets[key]) {
+        heroTitle.textContent = heroPresets[key].title;
+        heroDesc.textContent = heroPresets[key].desc;
       }
     });
   });
