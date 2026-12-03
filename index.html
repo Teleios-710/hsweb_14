@@ -3,178 +3,280 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>이준호 | AI·SW & Security Log</title>
-  <meta name="description" content="한신대 AI·SW계열 1학년 이준호의 웹 개발, 알고리즘, 정보보안 포트폴리오입니다.">
+  <title>이준호 | HANSHIN WEB 자기소개</title>
+  <meta name="description" content="한신대 AI·SW계열 1학년 이준호의 자기소개 및 학습·프로젝트 포트폴리오입니다.">
   <link rel="canonical" href="https://your-id.github.io/">
 
   <!-- 오픈그래프 & 트위터 카드 -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="이준호 | AI·SW & Security Log">
-  <meta property="og:description" content="한신대 AI·SW계열 1학년 이준호의 웹 개발, 알고리즘, 정보보안 포트폴리오입니다.">
+  <meta property="og:title" content="이준호 | HANSHIN WEB 자기소개">
+  <meta property="og:description" content="한신대 AI·SW계열 1학년 이준호의 자기소개 및 학습·프로젝트 포트폴리오입니다.">
   <meta property="og:image" content="https://your-id.github.io/images/og-image.png">
   <meta property="og:url" content="https://your-id.github.io/">
   <meta property="og:site_name" content="이준호의 포트폴리오">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- 외부 스타일시트 연결 -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true"></div>
+  <!-- 상단 네비게이션 바 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-logo">
+        <span>HANSHIN</span>
+        <small>WEB</small>
+      </a>
 
-  <div class="page-wrapper">
-    <!-- 상단 내비게이션 / 상태 바 -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>junho@hanshin-aisw</span>
-      </div>
-      <nav class="topbar-actions" aria-label="주요 링크">
-        <a href="https://github.com/your-id" target="_blank" rel="noopener">GitHub ↗</a>
-        <button type="button" id="accent-switch" class="ghost-btn">테마 컬러 변경</button>
+      <nav class="top-nav" aria-label="섹션 이동">
+        <a href="#about" class="nav-link active" data-section="about">자기소개</a>
+        <a href="#projects" class="nav-link" data-section="projects">만든 것</a>
+        <a href="#status" class="nav-link" data-section="status">학습 현황</a>
+        <a href="#stack" class="nav-link" data-section="stack">사용 기술</a>
       </nav>
-    </header>
 
-    <!-- 2단 비대칭 메인 레이아웃 -->
-    <main class="bento-layout">
-      <!-- 좌측 고정 프로필 & 스택 패널 -->
-      <aside class="sidebar-panel">
-        <section class="profile-card">
-          <p class="eyebrow">HANSHIN UNIV · AI·SW</p>
-          <h1>이준호</h1>
-          <p class="role">AI & Information Security Track · 1st Year</p>
-          <p class="bio">
-            웹 서비스 구조와 취약점 분석, 그래프 알고리즘을 직접 구현하며 배우고 있습니다.
-            아이디어를 코드와 화면으로 빠르게 검증하는 과정을 좋아합니다.
-          </p>
-
-          <div class="meta-list">
-            <div class="meta-item">
-              <span class="meta-label">MAJOR</span>
-              <span class="meta-value">인공지능 · 소프트웨어계열</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">FOCUS</span>
-              <span class="meta-value">Web · Algorithm · Security</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-label">DEPLOY</span>
-              <span class="meta-value">GitHub Pages</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="stack-card">
-          <div class="panel-head">
-            <h2>TECH STACK</h2>
-            <span class="panel-code">01</span>
-          </div>
-          <ul class="stack-tags">
-            <li>HTML5</li>
-            <li>CSS3</li>
-            <li>JavaScript</li>
-            <li>Python</li>
-            <li>C</li>
-            <li>Supabase</li>
-            <li>Burp Suite</li>
-            <li>Git / GitHub</li>
-          </ul>
-        </section>
-      </aside>
-
-      <!-- 우측 프로젝트 아카이브 & 실습 로그 -->
-      <div class="content-column">
-        <section class="showcase-card">
-          <div class="showcase-top">
-            <div>
-              <p class="eyebrow">PROJECT ARCHIVE</p>
-              <h2>컴퓨터 판매 페이지</h2>
-            </div>
-            <div class="tabs" role="tablist" aria-label="프로젝트 분류">
-              <button type="button" class="tab-btn active" data-filter="all">ALL</button>
-              <button type="button" class="tab-btn" data-filter="web">WEB</button>
-              <button type="button" class="tab-btn" data-filter="cs">CS & SEC</button>
-            </div>
-          </div>
-
-          <ul class="project-feed" id="project-feed">
-            <li class="project-row" data-category="web">
-              <div class="row-main">
-                <span class="row-index">PRJ-01</span>
-                <div>
-                  <h3>컴퓨터 쇼핑몰 웹 스토어 (computer-shop)</h3>
-                  <p>GitHub Pages 프론트엔드와 Supabase 데이터베이스를 연동한 상품·주문 관리 스토어</p>
-                </div>
-              </div>
-              <span class="row-badge">WEB · DB</span>
-            </li>
-
-            <li class="project-row" data-category="web">
-              <div class="row-main">
-                <span class="row-index">PRJ-02</span>
-                <div>
-                  <h3>개인 개념 정리 웹 노트 앱</h3>
-                  <p>제목 검색, 재사용 가능한 커스텀 태그, 개별 삭제 및 브라우저 저장소 기능을 갖춘 노트 앱</p>
-                </div>
-              </div>
-              <span class="row-badge">JS · UI</span>
-            </li>
-
-            <li class="project-row" data-category="cs">
-              <div class="row-main">
-                <span class="row-index">PRJ-03</span>
-                <div>
-                  <h3>재난 복구 작업 순서 시뮬레이터</h3>
-                  <p>위상 정렬과 DAG 최장 경로 알고리즘으로 작업 순서와 총 소요 시간을 시각화</p>
-                </div>
-              </div>
-              <span class="row-badge">GRAPH · DAG</span>
-            </li>
-
-            <li class="project-row" data-category="cs">
-              <div class="row-main">
-                <span class="row-index">PRJ-04</span>
-                <div>
-                  <h3>웹 취약점 실습 & 레이아웃 기초</h3>
-                  <p>Dreamhack 워게임 분석과 시맨틱 마크업·반응형 레이아웃 실습 기록</p>
-                </div>
-              </div>
-              <span class="row-badge">SECURITY · HTML</span>
-            </li>
-          </ul>
-        </section>
-
-        <!-- 하단 인터랙티브 터미널 미리보기 -->
-        <section class="terminal-card" aria-label="소개 명령어 실행기">
-          <div class="terminal-bar">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
-            <span class="terminal-title">profile.sh — interactive</span>
-          </div>
-          <div class="terminal-body">
-            <p class="terminal-line">
-              <span class="prompt">$</span>
-              <span id="terminal-cmd">cat about.txt</span>
-            </p>
-            <p class="terminal-output" id="terminal-output">
-              한신대 AI·SW계열 1학년 이준호 | 관심 분야: 웹 개발, 알고리즘, 웹 보안 | 배포: GitHub Pages
-            </p>
-            <div class="terminal-cmds">
-              <button type="button" class="cmd-chip" data-cmd="about">about</button>
-              <button type="button" class="cmd-chip" data-cmd="goals">goals</button>
-              <button type="button" class="cmd-chip" data-cmd="setup">setup</button>
-            </div>
-          </div>
-        </section>
+      <div class="header-right">
+        <span class="user-pill">이준호</span>
+        <a href="https://github.com/your-id" class="github-pill" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
-    </main>
+    </div>
+  </header>
 
-    <footer class="footer">
-      <span>© 2026 이준호</span>
-      <span>Built with HTML · CSS · JavaScript</span>
-    </footer>
-  </div>
+  <!-- 블루 히어로 배너 -->
+  <section class="hero-banner" id="top">
+    <div class="hero-inner">
+      <h1 id="hero-title">내 프로필 & 학습 현황</h1>
+      <p id="hero-desc">한신대학교 AI·SW계열 1학년 이준호의 소개, 웹·알고리즘·보안 프로젝트 기록을 한눈에 확인합니다.</p>
+    </div>
+  </section>
+
+  <!-- 본문 영역 -->
+  <main class="main-container">
+    <!-- 1. 자기소개 (좌측 메뉴 + 우측 스펙 테이블 레이아웃) -->
+    <section id="about" class="content-section">
+      <div class="section-heading">
+        <h2>1. 프로필 개요</h2>
+        <span class="section-sub">AI·SW계열 · 웹 개발 · 정보보안</span>
+      </div>
+
+      <div class="split-layout">
+        <aside class="side-menu" aria-label="프로필 하위 항목">
+          <button type="button" class="side-btn active" data-tab="overview">기본 정보</button>
+          <button type="button" class="side-btn" data-tab="interests">관심 분야</button>
+          <button type="button" class="side-btn" data-tab="workflow">개발 환경</button>
+        </aside>
+
+        <div class="spec-panel">
+          <div class="spec-tab-content active" id="tab-overview">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>이름</th>
+                  <td>이준호</td>
+                </tr>
+                <tr>
+                  <th>소속 / 학년</th>
+                  <td>한신대학교 AI·SW계열 · 1학년</td>
+                </tr>
+                <tr>
+                  <th>주요 트랙</th>
+                  <td>인공지능 · 소프트웨어 · 정보보안</td>
+                </tr>
+                <tr>
+                  <th>한 줄 소개</th>
+                  <td>아이디어를 직접 코드로 구현하고, 웹 구조와 알고리즘·보안 원리를 함께 익히는 중입니다.</td>
+                </tr>
+                <tr>
+                  <th>배포 환경</th>
+                  <td>GitHub Pages · 정적 웹 및 백엔드 연동 실습</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-tab-content" id="tab-interests">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>웹 프로그래밍</th>
+                  <td>HTML5, CSS3, JavaScript 기반 인터랙티브 웹 페이지 및 웹 앱 제작</td>
+                </tr>
+                <tr>
+                  <th>알고리즘 & 자료구조</th>
+                  <td>C, Python을 활용한 그래프 탐색, 위상 정렬, DAG 경로 분석 학습</td>
+                </tr>
+                <tr>
+                  <th>정보보안</th>
+                  <td>Dreamhack 워게임 및 Burp Suite를 활용한 웹 취약점 구조 이해</td>
+                </tr>
+                <tr>
+                  <th>학습 목표</th>
+                  <td>실제로 동작하는 프로젝트를 꾸준히 완성하며 코드 가독성과 구조 개선</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="spec-tab-content" id="tab-workflow">
+            <table class="spec-table">
+              <tbody>
+                <tr>
+                  <th>에디터 & 도구</th>
+                  <td>VS Code · Chrome 개발자도구 · Git / GitHub</td>
+                </tr>
+                <tr>
+                  <th>백엔드 & 저장소</th>
+                  <td>Supabase · 브라우저 LocalStorage · GitHub Pages</td>
+                </tr>
+                <tr>
+                  <th>분리 구조</th>
+                  <td><code>index.html</code>(구조) · <code>style.css</code>(스타일) · <code>script.js</code>(동작)</td>
+                </tr>
+                <tr>
+                  <th>작업 방식</th>
+                  <td>실습 예제를 바탕으로 기능을 하나씩 확장하며 직접 테스트</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 만든 것 (미션 카드 스타일) -->
+    <section id="projects" class="content-section">
+      <div class="section-heading">
+        <h2>2. 만든 것 & 진행 프로젝트</h2>
+        <span class="section-sub">웹 · 알고리즘 · 실습 기록</span>
+      </div>
+
+      <div class="mission-list">
+        <article class="mission-card">
+          <div class="mission-left">
+            <span class="mission-tag">웹 서비스 · DB 연동</span>
+            <h3>컴퓨터 쇼핑몰 웹 스토어 (computer-shop)</h3>
+            <p>GitHub Pages 화면과 Supabase 데이터베이스를 연결해 상품·회원·주문 데이터를 다루는 웹 스토어</p>
+          </div>
+          <span class="mission-score">WEB</span>
+        </article>
+
+        <article class="mission-card">
+          <div class="mission-left">
+            <span class="mission-tag">JavaScript · 브라우저 저장소</span>
+            <h3>개인 개념 정리 웹 노트 앱</h3>
+            <p>제목 검색, 커스텀 태그, 개별 삭제, 브라우저 저장소 기능을 갖춘 학습 노트 웹 앱</p>
+          </div>
+          <span class="mission-score">APP</span>
+        </article>
+
+        <article class="mission-card">
+          <div class="mission-left">
+            <span class="mission-tag">알고리즘 · 시각화</span>
+            <h3>재난 복구 작업 순서 시뮬레이터</h3>
+            <p>위상 정렬과 DAG 최장 경로 알고리즘으로 작업 순서 및 총 소요 시간을 계산·시각화</p>
+          </div>
+          <span class="mission-score">DAG</span>
+        </article>
+
+        <article class="mission-card">
+          <div class="mission-left">
+            <span class="mission-tag">HTML · CSS · JS 실습</span>
+            <h3>웹프로그래밍 실습 모음 & 포트폴리오</h3>
+            <p>시맨틱 마크업, 반응형 레이아웃, DOM 이벤트 처리와 GitHub Pages 배포 실습</p>
+          </div>
+          <span class="mission-score">15 / 15</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 학습 및 역량 신호등 매트릭스 -->
+    <section id="status" class="content-section">
+      <div class="section-heading">
+        <h2>3. 분야별 학습 신호등</h2>
+        <span class="section-sub">자체 점검 현황</span>
+      </div>
+
+      <div class="signal-panel">
+        <div class="signal-header">
+          <div>
+            <h3>나의 역량 신호등</h3>
+            <div class="legend-row">
+              <span><i class="dot green"></i> 꾸준히 진행 중</span>
+              <span><i class="dot yellow"></i> 복습·심화 필요</span>
+              <span><i class="dot red"></i> 집중 연습 예정</span>
+              <span><i class="dot empty"></i> 추후 예정</span>
+            </div>
+          </div>
+          <div class="summary-pills">
+            <span class="pill green-pill">꾸준히 4</span>
+            <span class="pill yellow-pill">심화 2</span>
+            <span class="pill red-pill">연습 1</span>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="signal-table">
+            <thead>
+              <tr>
+                <th>평가 항목</th>
+                <th>HTML5</th>
+                <th>CSS3</th>
+                <th>JavaScript</th>
+                <th>자료구조·알고리즘</th>
+                <th>웹 보안</th>
+                <th>GitHub 배포</th>
+                <th>DB 연동</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>종합</td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+                <td><span class="dot yellow" title="복습·심화 필요"></span></td>
+                <td><span class="dot yellow" title="복습·심화 필요"></span></td>
+                <td><span class="dot red" title="집중 연습 예정"></span></td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+              </tr>
+              <tr>
+                <td>실습</td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+                <td><span class="dot yellow" title="복습·심화 필요"></span></td>
+                <td><span class="dot yellow" title="복습·심화 필요"></span></td>
+                <td><span class="dot green" title="꾸준히 진행 중"></span></td>
+                <td><span class="dot empty" title="추후 예정"></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 사용 기술 -->
+    <section id="stack" class="content-section">
+      <div class="section-heading">
+        <h2>4. 사용 기술</h2>
+        <span class="section-sub">웹 · 프로그래밍 · 보안 도구</span>
+      </div>
+
+      <div class="tech-grid">
+        <div class="tech-box">HTML5 (시맨틱 마크업)</div>
+        <div class="tech-box">CSS3 (Flexbox · Grid · 반응형)</div>
+        <div class="tech-box">JavaScript (DOM · 이벤트 · 배열)</div>
+        <div class="tech-box">Python & C</div>
+        <div class="tech-box">Supabase</div>
+        <div class="tech-box">Burp Suite & Dreamhack</div>
+        <div class="tech-box">Git & GitHub Pages</div>
+        <div class="tech-box">VS Code & Chrome DevTools</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 이준호 · HANSHIN WEB 스타일 자기소개 페이지</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
