@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     projects: {
       title: "만든 것 & 프로젝트",
-      desc: "웹 스토어, 웹 노트 앱, 알고리즘 시뮬레이터 등 직접 만든 결과물을 모았습니다."
+      desc: "computer, note, disaster 순서대로 사이트를 둘러볼 수 있습니다."
     },
     status: {
       title: "나의 역량 신호등",
@@ -52,4 +52,40 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // 3. computer -> note -> disaster 순서대로 이동
+  const orderedLinks = Array.from(document.querySelectorAll(".mission-link[data-step]"));
+  const openNextBtn = document.getElementById("open-next-btn");
+  const tourStatus = document.getElementById("tour-status");
+  let currentStep = 0;
+
+  function updateTourUI() {
+    const activeLink = orderedLinks[currentStep];
+    if (!activeLink) return;
+
+    orderedLinks.forEach((el, idx) => {
+      el.classList.toggle("current-step", idx === currentStep);
+    });
+
+    const slug = activeLink.href.split("/").filter(Boolean).pop();
+    tourStatus.textContent = `${currentStep + 1} / ${orderedLinks.length} · ${slug}`;
+    openNextBtn.textContent = `${slug} 열기 →`;
+  }
+
+  orderedLinks.forEach((link, idx) => {
+    link.addEventListener("click", () => {
+      currentStep = (idx + 1) % orderedLinks.length;
+      updateTourUI();
+    });
+  });
+
+  if (openNextBtn && orderedLinks.length > 0) {
+    openNextBtn.addEventListener("click", () => {
+      const target = orderedLinks[currentStep];
+      window.open(target.href, "_blank", "noopener");
+      currentStep = (currentStep + 1) % orderedLinks.length;
+      updateTourUI();
+    });
+    updateTourUI();
+  }
 });
