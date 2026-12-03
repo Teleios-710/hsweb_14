@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이준호의 포트폴리오</title>
+  <meta name="description" content="한신대 AI·SW계열 1학년 이준호의 웹프로그래밍 및 개발 포트폴리오입니다.">
+  <link rel="canonical" href="https://your-id.github.io/">
+
+  <!-- 오픈그래프 & 트위터 카드 (lab1.html 참고) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="이준호의 포트폴리오">
+  <meta property="og:description" content="한신대 AI·SW계열 1학년 이준호의 웹프로그래밍 및 개발 포트폴리오입니다.">
+  <meta property="og:image" content="https://your-id.github.io/images/og-image.png">
+  <meta property="og:url" content="https://your-id.github.io/">
+  <meta property="og:site_name" content="이준호의 포트폴리오">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- 외부 CSS 연결 (lab2.html 참고) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <!-- 상단 소개 영역 -->
+    <header class="hero">
+      <p class="badge">한신대학교 AI·SW계열 1학년</p>
+      <h1>안녕하세요, 이준호입니다</h1>
+      <p class="subtitle">
+        인공지능과 정보보안을 공부하며 HTML·CSS·JavaScript로 직접 만드는 웹 프로젝트를 기록하고 있습니다.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/your-id" class="btn-primary" target="_blank" rel="noopener">
+          GitHub 프로필 보기 ↗
+        </a>
+        <button type="button" id="theme-toggle" class="btn-secondary">
+          다크 모드 전환
+        </button>
+      </div>
+    </header>
+
+    <!-- 만든 것 섹션 (lab3.html & image.png 카드 그리드 참고) -->
+    <section class="section">
+      <div class="section-header">
+        <h2>만든 것</h2>
+        <div class="filter-group" role="group" aria-label="프로젝트 필터">
+          <button type="button" class="filter-btn active" data-filter="all">전체</button>
+          <button type="button" class="filter-btn" data-filter="web">웹 개발</button>
+          <button type="button" class="filter-btn" data-filter="algo">알고리즘·보안</button>
+        </div>
+      </div>
+
+      <ul class="card-grid" id="project-list">
+        <li class="card" data-category="web">
+          <span class="card-tag">HTML · CSS</span>
+          <h3>나의 소개 카드 & 반응형 레이아웃</h3>
+          <p>시맨틱 마크업과 Flexbox·Grid를 활용해 만든 첫 반응형 웹 페이지</p>
+        </li>
+
+        <li class="card" data-category="web">
+          <span class="card-tag">JavaScript · Supabase</span>
+          <a href="#" class="card-link" target="_blank" rel="noopener">
+            컴퓨터 쇼핑몰 웹 스토어 →
+          </a>
+          <p>GitHub Pages와 Supabase DB를 연동한 상품 및 주문 관리 웹사이트</p>
+        </li>
+
+        <li class="card" data-category="web">
+          <span class="card-tag">JavaScript · LocalStorage</span>
+          <a href="#" class="card-link" target="_blank" rel="noopener">
+            개인 개념 정리 웹 노트 앱 →
+          </a>
+          <p>제목 검색, 커스텀 태그 필터링, 브라우저 저장소를 지원하는 학습 노트</p>
+        </li>
+
+        <li class="card" data-category="algo">
+          <span class="card-tag">Algorithm · Graph</span>
+          <a href="#" class="card-link" target="_blank" rel="noopener">
+            재난 복구 작업 순서 시뮬레이터 →
+          </a>
+          <p>위상 정렬과 DAG 최장 경로 알고리즘을 시각화한 웹 시뮬레이터</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 사용 기술 섹션 (image.png 알약 형태 칩 스타일 참고) -->
+    <section class="section">
+      <h2>사용 기술 & 관심 분야</h2>
+      <ul class="chip-list">
+        <li class="chip">HTML5 (시맨틱 마크업)</li>
+        <li class="chip">CSS3 (Flexbox, Grid, 미디어쿼리)</li>
+        <li class="chip">JavaScript (DOM, 이벤트, 배열 메서드)</li>
+        <li class="chip">Python & C (자료구조 · 알고리즘)</li>
+        <li class="chip">Web Security (Dreamhack · Burp Suite)</li>
+        <li class="chip">Git & GitHub Pages 배포</li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 이준호. Hosted on GitHub Pages.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
